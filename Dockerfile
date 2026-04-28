@@ -6,15 +6,12 @@ RUN docker-php-ext-install pdo pdo_mysql
 
 WORKDIR /app
 
-COPY composer.json composer.lock ./
+COPY . .
+
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 RUN composer install --no-dev --optimize-autoloader --ignore-platform-reqs
 
-COPY package*.json ./
 RUN npm ci
-
-COPY . .
-
 RUN npm run build
 
 RUN chown -R www-data:www-data /app/storage /app/bootstrap/cache
