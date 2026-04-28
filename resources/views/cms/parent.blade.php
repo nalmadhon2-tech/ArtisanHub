@@ -897,13 +897,13 @@
     </a>
     <ul class="nav nav-treeview">
         <li class="nav-item">
-            <a href="{{ route('notifications.index') }}" class="nav-link">
+            <a href="{{ route('admin.notifications.index') }}" class="nav-link">
                 <i class="fas fa-list-ul nav-icon"></i>
                 <p>Index</p>
             </a>
         </li>
         <li class="nav-item">
-            <a href="{{ route('notifications.create') }}" class="nav-link">
+            <a href="{{ route('admin.notifications.create') }}" class="nav-link">
                 <i class="fas fa-plus-circle nav-icon"></i>
                 <p>Create</p>
             </a>

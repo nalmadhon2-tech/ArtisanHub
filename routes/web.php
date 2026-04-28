@@ -53,23 +53,18 @@ Route::middleware('guest:customer,artisan,team,admin')->group(function () {
     Route::get('/login', [FrontAuthController::class, 'loginPage'])->name('front.login');
     Route::post('/login', [FrontAuthController::class, 'login'])->name('front.login.post');
 
-    // Select type
     Route::get('/register/select-type', function () {
         return view('frontend.auth.select-type');
     })->name('front.register.select');
 
-    // Redirect حسب النوع
     Route::get('/register', [FrontAuthController::class, 'registerPage'])->name('front.register');
 
-    // Customer
     Route::get('/register/customer', [FrontAuthController::class, 'registerCustomerPage'])->name('front.register.customer');
     Route::post('/register/customer', [FrontAuthController::class, 'register'])->name('front.register.post');
 
-    // Artisan
     Route::get('/register/artisan', [FrontAuthController::class, 'registerArtisanPage'])->name('front.register.artisan');
     Route::post('/register/artisan', [FrontAuthController::class, 'registerArtisan'])->name('front.register.artisan.post');
 
-    // Team
     Route::get('/register/team', [FrontAuthController::class, 'registerTeamPage'])->name('front.register.team');
     Route::post('/register/team', [FrontAuthController::class, 'registerTeam'])->name('front.register.team.post');
 
@@ -93,10 +88,11 @@ Route::middleware('auth:customer')->group(function () {
     Route::delete('/cart/remove/{id}', [CartController::class, 'remove'])->name('front.cart.remove');
     Route::post('/checkout', [CartController::class, 'checkout'])->name('front.checkout');
     Route::post('/contact', [FrontController::class, 'contactSend'])->name('front.contact.send');
-Route::post('/review', [FrontController::class, 'addReview'])->name('review.add');
+    Route::post('/review', [FrontController::class, 'addReview'])->name('review.add');
 });
-Route::post('/artisan/review', [FrontController::class, 'addArtisanReview'])
-    ->name('artisan.review.add');
+
+Route::post('/artisan/review', [FrontController::class, 'addArtisanReview'])->name('artisan.review.add');
+
 // ===========================
 // FRONTEND - Notifications
 // ===========================
@@ -135,8 +131,6 @@ Route::middleware('guest:admin,artisan,team,customer')->group(function () {
 
 Route::get('cms/logout', [UserAuthController::class, 'logout'])->name('logout');
 
-
-
 // ===========================
 // CMS - Admin Panel (Admin & Team Only)
 // ===========================
@@ -154,6 +148,8 @@ Route::prefix('cms/Admin')->middleware('auth:admin,team')->group(function () {
     Route::get('artisans/{id}/edit', [ArtisanController::class, 'edit'])->name('artisans.edit');
     Route::post('artisans-update/{id}', [ArtisanController::class, 'update'])->name('artisans-update');
     Route::delete('artisans/{id}', [ArtisanController::class, 'destroy'])->name('artisans.destroy');
+    Route::get('artisans', [ArtisanController::class, 'index'])->name('artisans.index');
+    Route::get('artisans/{id}', [ArtisanController::class, 'show'])->name('artisans.show');
 
     // Admins
     Route::post('admins-update/{id}', [AdminController::class, 'update'])->name('admins-update');
@@ -164,14 +160,15 @@ Route::prefix('cms/Admin')->middleware('auth:admin,team')->group(function () {
     Route::resource('admins', AdminController::class);
 
     // Teams
-    Route::get('teams/create', [TeamController::class, 'create'])->name('teams.create'); // ✅ أضف هاد قبل resource
+    Route::get('teams/create', [TeamController::class, 'create'])->name('teams.create');
     Route::post('teams-update/{id}', [TeamController::class, 'update'])->name('teams-update');
     Route::get('teams_trashed', [TeamController::class, 'trashed'])->name('teams_trashed');
     Route::get('teams_restore/{id}', [TeamController::class, 'restore'])->name('teams_restore');
     Route::get('teams_force/{id}', [TeamController::class, 'force'])->name('teams_force');
     Route::get('teams_force_all', [TeamController::class, 'forceAll'])->name('teams_forceAll');
-    Route::resource('teams', TeamController::class)->except(['create']);
-    Route::resource('teams', TeamController::class);
+    Route::resource('teams', TeamController::class)->except(['create', 'index', 'show']);
+    Route::get('teams', [TeamController::class, 'index'])->name('teams.index');
+    Route::get('teams/{id}', [TeamController::class, 'show'])->name('teams.show');
 
     // Countries
     Route::post('countries_update/{id}', [CountryController::class, 'update'])->name('countries_update');
@@ -208,6 +205,8 @@ Route::prefix('cms/Admin')->middleware('auth:admin,team')->group(function () {
     Route::get('customers_restore/{id}', [CustomerController::class, 'restore'])->name('customers_restore');
     Route::get('customers_force/{id}', [CustomerController::class, 'force'])->name('customers_force');
     Route::get('customers_force_all', [CustomerController::class, 'forceAll'])->name('customers_forceAll');
+    Route::get('customers', [CustomerController::class, 'index'])->name('customers.index');
+    Route::get('customers/{id}', [CustomerController::class, 'show'])->name('customers.show');
 
     // Addresses
     Route::post('addresses_update/{id}', [AddressController::class, 'update'])->name('addresses_update');
@@ -248,7 +247,15 @@ Route::prefix('cms/Admin')->middleware('auth:admin,team')->group(function () {
     Route::get('notifications_force/{id}', [NotificationController::class, 'force'])->name('notifications_force');
     Route::get('notifications_force_all', [NotificationController::class, 'forceAll'])->name('notifications_forceAll');
     Route::get('notifications-recipients/{type}', [NotificationController::class, 'recipients'])->name('notifications.recipients');
-    Route::resource('notifications', NotificationController::class);
+    Route::resource('notifications', NotificationController::class)->names([
+        'index'   => 'admin.notifications.index',
+        'create'  => 'admin.notifications.create',
+        'store'   => 'admin.notifications.store',
+        'show'    => 'admin.notifications.show',
+        'edit'    => 'admin.notifications.edit',
+        'update'  => 'admin.notifications.update',
+        'destroy' => 'admin.notifications.destroy',
+    ]);
 
     // Product Images
     Route::post('product-images_update/{id}', [ProductImageController::class, 'update'])->name('product-images_update');
@@ -296,10 +303,4 @@ Route::prefix('cms/Admin')->middleware('auth:admin,team')->group(function () {
 // ===========================
 Route::prefix('cms/{guard}')->middleware('auth:admin,artisan,team')->group(function () {
     Route::get('home', [DashboardController::class, 'index'])->name('cms.home');
-    Route::get('artisans', [ArtisanController::class, 'index'])->name('artisans.index');
-    Route::get('artisans/{id}', [ArtisanController::class, 'show'])->name('artisans.show');
-    Route::get('teams', [TeamController::class, 'index'])->name('teams.index');
-    Route::get('teams/{id}', [TeamController::class, 'show'])->name('teams.show');
-    Route::get('customers', [CustomerController::class, 'index'])->name('customers.index');
-    Route::get('customers/{id}', [CustomerController::class, 'show'])->name('customers.show');
 });

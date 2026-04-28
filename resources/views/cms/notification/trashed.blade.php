@@ -9,8 +9,8 @@
         <div class="card">
             <div class="card-header">
                 <div class="d-flex" style="gap:5px;">
-                    <a href="{{ route('notifications.index') }}" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back</a>
-                    <a href="{{ route('notifications_forceAll') }}" class="btn btn-danger"><i class="fas fa-fire-alt"></i> Empty Trash</a>
+                    <a href="{{ route('admin.notifications.index') }}" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back</a>
+                    <a href="{{ route('admin.notifications_forceAll') }}" class="btn btn-danger"><i class="fas fa-fire-alt"></i> Empty Trash</a>
                 </div>
             </div>
             <div class="card-body">

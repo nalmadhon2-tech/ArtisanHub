@@ -43,7 +43,7 @@
                 </div>
                 <div class="card-footer">
                     <button type="button" onclick="performUpdate({{ $notification->id }})" class="btn btn-primary">Update</button>
-                    <a href="{{ route('notifications.index') }}" class="btn btn-secondary">Go To Index</a>
+                    <a href="{{ route('admin.notifications.index') }}" class="btn btn-secondary">Go To Index</a>
                 </div>
             </form>
         </div>

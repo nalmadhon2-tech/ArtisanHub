@@ -27,7 +27,7 @@
                 </div>
             </div>
             <div class="card-footer">
-                <a href="{{ route('notifications.index') }}" class="btn btn-secondary">
+                <a href="{{ route('admin.notifications.index') }}" class="btn btn-secondary">
                     <i class="fas fa-arrow-left"></i> Go To Index
                 </a>
             </div>

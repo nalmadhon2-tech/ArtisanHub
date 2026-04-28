@@ -50,7 +50,7 @@
                 </div>
                 <div class="card-footer">
                     <button type="button" onclick="performStore()" class="btn btn-primary">Send</button>
-                    <a href="{{ route('notifications.index') }}" class="btn btn-info">Go To Index</a>
+                    <a href="{{ route('admin.notifications.index') }}" class="btn btn-info">Go To Index</a>
                 </div>
             </form>
         </div>

@@ -9,10 +9,10 @@
         <div class="col-md-12">
             <div class="card">
                 <div class="card-header">
-                    <a href="{{ route('notifications.create') }}" class="btn btn-info" style="color:white;">
+                    <a href="{{ route('admin.notifications.create') }}" class="btn btn-info" style="color:white;">
                         <i class="fas fa-plus-circle"></i> Create New Notification
                     </a>
-                    <a href="{{ route('notifications_trashed') }}" class="btn btn-success">
+                    <a href="{{ route('admin.notifications_trashed') }}" class="btn btn-success">
                         <i class="fas fa-trash-restore"></i> Trashed
                     </a>
                 </div>
@@ -55,8 +55,8 @@
                                 </td>
                                 <td class="text-center">
                                     <div class="btn-group">
-                                        <a href="{{ route('notifications.show', $notification->id) }}" class="btn btn-sm" style="color:#2ecc71;" title="View"><i class="fas fa-eye"></i></a>
-                                        <a href="{{ route('notifications.edit', $notification->id) }}" class="btn btn-sm" style="color:#3498db;" title="Edit"><i class="fas fa-edit"></i></a>
+                                        <a href="{{ route('admin.notifications.show', $notification->id) }}" class="btn btn-sm" style="color:#2ecc71;" title="View"><i class="fas fa-eye"></i></a>
+                                        <a href="{{ route('admin.notifications.edit', $notification->id) }}" class="btn btn-sm" style="color:#3498db;" title="Edit"><i class="fas fa-edit"></i></a>
                                         <button onclick="performDestroy({{ $notification->id }}, this)" class="btn btn-sm" style="color:#e74c3c;" title="Delete"><i class="fas fa-trash-alt"></i></button>
                                     </div>
                                 </td>
