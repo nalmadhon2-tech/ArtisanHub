@@ -15,6 +15,11 @@ ArtisanHub is a full-stack marketplace web application that provides a structure
 
 > 👥 This project was developed collaboratively as a team project with 3 developers.
 
+- <img width="1919" height="1022" alt="home page" src="https://github.com/user-attachments/assets/f01b6271-968f-4b8e-b8a0-1866fee9e0dc" />         -
+- <img width="1910" height="1023" alt="shop page" src="https://github.com/user-attachments/assets/836a61ab-eac3-4566-8a91-0e744058d50c" />         -
+- <img width="1917" height="984" alt="artisan dashbord" src="https://github.com/user-attachments/assets/7b21fb82-0323-44c7-a2bc-d292aee0de2c" />   -
+- <img width="1904" height="1018" alt="whish list page" src="https://github.com/user-attachments/assets/321016a5-d2bd-4c34-8b31-0283a671432c" />   -
+-
 ---
 
 ## 👥 User Roles
@@ -156,7 +161,7 @@ routes/
 
 ## 🖼️ Screenshots
 
-> 📸 _Add screenshots of the dashboard, marketplace, booking page, and admin panel here._
+> 📸 _<img width="1915" height="1022" alt="admin dashbord" src="https://github.com/user-attachments/assets/bb422e7b-6ac9-40ae-a70e-37299cc2050c" />._
 
 ---
 
