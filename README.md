@@ -1,59 +1,187 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# ArtisanHub 🛒
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+> A multi-role marketplace platform connecting artisans, customers, and entertainment teams — built with Laravel & MySQL.
 
-## About Laravel
+![PHP](https://img.shields.io/badge/PHP-8.x-777BB4?style=flat-square&logo=php&logoColor=white)
+![Laravel](https://img.shields.io/badge/Laravel-12.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 📌 Overview
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+ArtisanHub is a full-stack marketplace web application that provides a structured environment for artisans to list and sell their handcrafted products, entertainment teams to offer bookable services, and customers to browse, purchase, and book — all managed under a centralized admin panel.
 
-## Learning Laravel
+> 👥 This project was developed collaboratively as a team project with 3 developers.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 👥 User Roles
 
-## Laravel Sponsors
+| Role | Capabilities |
+|------|-------------|
+| **Admin** | Full control — manages users, approves listings, assigns roles and permissions |
+| **Artisan** | Creates and manages product listings available for purchase |
+| **Team** | Registers and manages bookable entertainment services |
+| **Customer** | Browses products, places orders, books teams, and manages wishlist |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+---
 
-### Premium Partners
+## ✨ Features
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+- 🔐 **Role-based access control (RBAC)** — four distinct user roles with scoped permissions
+- 🛍️ **Product marketplace** — artisans list products, customers purchase them
+- 🎭 **Team booking system** — customers can discover and book entertainment teams
+- 🛡️ **Admin dashboard** — centralized control built with AdminLTE
+- 📦 **Order management** — track purchases and bookings end-to-end
+- ❤️ **Wishlist** — customers can save and manage favorite products
+- 🛒 **Cart & Checkout** — full cart system with order processing
+- 📬 **Contact form** — visitors can send messages, saved to database
+- 🔔 **Real-time admin notifications** — admin receives notifications for new messages, orders, and platform activity
+- ⭐ **Reviews** — customers can review products and artisans
+- 🌍 **Address management** — countries, cities, and customer addresses
+- 🗑️ **Soft deletes & trash** — all entities support restore and force delete
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 🚧 Upcoming Features
 
-## Code of Conduct
+- [ ] **Listing approval workflow** — artisan/team submissions require admin approval before going live
+- [ ] Payment gateway integration
+- [ ] Email notifications
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## 🛠️ Tech Stack
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| Layer | Technology |
+|-------|-----------|
+| Backend | PHP 8.x, Laravel 12.x |
+| Frontend | Blade Templates, JavaScript (ES6+) |
+| Database | MySQL 8.0 |
+| Auth | Laravel Multi-Guard Authentication |
+| Admin UI | AdminLTE 3 |
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## ⚙️ Installation
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/nalmadhon2-tech/ArtisanHub.git
+cd ArtisanHub
+
+# 2. Install dependencies
+composer install
+npm install
+
+# 3. Set up environment
+cp .env.example .env
+php artisan key:generate
+
+# 4. Configure your database in .env, then run migrations and seeders
+php artisan migrate --seed
+
+# 5. Start the development server
+php artisan serve
+```
+
+---
+
+## 📁 Project Structure
+
+```
+app/
+├── Http/
+│   ├── Controllers/
+│   │   ├── FrontController.php
+│   │   ├── FrontAuthController.php
+│   │   ├── ContactController.php
+│   │   ├── AdminController.php
+│   │   ├── ArtisanController.php
+│   │   ├── ArtisanDashboardController.php
+│   │   ├── TeamController.php
+│   │   ├── TeamDashboardController.php
+│   │   ├── CustomerController.php
+│   │   ├── ProductController.php
+│   │   ├── OrderController.php
+│   │   ├── BookingController.php
+│   │   ├── CartController.php
+│   │   ├── WishlistController.php
+│   │   ├── ReviewController.php
+│   │   ├── NotificationController.php
+│   │   ├── CategoryController.php
+│   │   ├── AddressController.php
+│   │   ├── RoleController.php
+│   │   └── PermissionController.php
+│   └── Middleware/
+│
+├── Models/
+│   ├── Admin.php / User.php
+│   ├── Artisan.php / Customer.php / Team.php
+│   ├── Product.php / ProductImage.php
+│   ├── Order.php / OrderItem.php
+│   ├── Booking.php / Cart.php
+│   ├── Wishlist.php / Review.php
+│   ├── Contact.php
+│   ├── Notification.php
+│   ├── Address.php / Country.php / City.php
+│   └── Category.php
+│
+database/
+├── factories/
+├── migrations/
+└── seeders/
+│
+resources/
+└── views/
+    ├── cms/
+    └── frontend/
+        ├── layout/
+        ├── auth/
+        └── profile/
+│
+routes/
+└── web.php
+```
+
+---
+
+## 🗃️ Database Schema
+
+📎 [View Database Schema (ERD)](https://drive.google.com/file/d/1HYqHf_QSiuAeZH-_EVpazQexGlMRri0Y/view?usp=drive_link)
+
+---
+
+## 🖼️ Screenshots
+
+> 📸 _Add screenshots of the dashboard, marketplace, booking page, and admin panel here._
+
+---
+
+## 📋 Project Management
+
+This project was planned and tracked using **Trello**.
+
+🔗 [View Trello Board](https://trello.com/invite/b/69adc56850b2660df6186df9/ATTI70fdf49ac89deeef83d72b1ec8b0636809D61548/artisanhub-web-programming)
+
+---
+
+## 📄 Project Proposal
+
+📎 [View Project Proposal (PDF)](https://drive.google.com/file/d/10glQFgqjGqNVOXz_9GB5DAGLyXCKYH1w/view?usp=sharing)
+
+---
+
+## 📄 License
+
+This project is open-source and available under the [MIT License](LICENSE).
+
+---
+
+## 👤 Author
+
+**Nedaa Almadhon**
+- LinkedIn: [linkedin.com/in/nedaa-almadhon](https://www.linkedin.com/in/nedaa-almadhon-11527123b)
+- GitHub: [@nalmadhon2-tech](https://github.com/nalmadhon2-tech)
