@@ -2,13 +2,13 @@
 
 use App\Http\Controllers\AddressController;
 use App\Http\Controllers\AdminController;
-//use App\Http\Controllers\ArtisanAuthController;
 use App\Http\Controllers\ArtisanController;
 use App\Http\Controllers\ArtisanDashboardController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CityController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CountryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
@@ -42,6 +42,7 @@ Route::get('/artisans', [FrontController::class, 'artisans'])->name('front.artis
 Route::get('/artisans/{id}', [FrontController::class, 'artisanShow'])->name('front.artisan.show');
 Route::get('/about', [FrontController::class, 'about'])->name('front.about');
 Route::get('/contact', [FrontController::class, 'contact'])->name('front.contact');
+Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 Route::post('/bookings', [BookingController::class, 'storeFront'])->name('front.booking.store');
 Route::get('/search', [FrontController::class, 'search'])->name('front.search');
 
@@ -87,7 +88,6 @@ Route::middleware('auth:customer')->group(function () {
     Route::post('/cart/update/{id}', [CartController::class, 'update'])->name('front.cart.update');
     Route::delete('/cart/remove/{id}', [CartController::class, 'remove'])->name('front.cart.remove');
     Route::post('/checkout', [CartController::class, 'checkout'])->name('front.checkout');
-    Route::post('/contact', [FrontController::class, 'contactSend'])->name('front.contact.send');
     Route::post('/review', [FrontController::class, 'addReview'])->name('review.add');
 });
 

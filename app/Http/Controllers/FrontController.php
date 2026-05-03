@@ -165,7 +165,8 @@ public function profile()
 public function wishlist()
 {
     $customer = auth('customer')->user();
-    $wishlists = $customer->wishlists()->with('product.images')->get();
+    $wishlists = $customer->wishlists()->with('product.images')->get()
+    ->filter(fn($item) => $item->product !== null);
 
     return view('frontend.profile.wishlist', compact('customer', 'wishlists'));
 }

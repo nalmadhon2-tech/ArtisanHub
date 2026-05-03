@@ -57,11 +57,11 @@ public function store(Request $request)
     }
     return response()->json(['icon' => 'error', 'title' => 'Something went wrong'], 500);
 }
-    public function show($id)
-    {
-        $notification = Notification::with('user')->findOrFail($id);
-        return response()->view('cms.notification.show', compact('notification'));
-    }
+  public function show($id)
+{
+    $notification = Notification::with('notifiable')->findOrFail($id);
+    return response()->view('cms.notification.show', compact('notification'));
+}
 
     public function edit($id)
     {
@@ -147,8 +147,8 @@ public function recipients($type)
 // في NotificationController::send()
 public static function send($notifiable, $title, $message)
 {
-    // جيبي الاسم قبل الحفظ
-    $name = $notifiable->name
+    $name = $notifiable->full_name
+         ?? $notifiable->name
          ?? $notifiable->artisan_name
          ?? $notifiable->team_name
          ?? 'Unknown';
@@ -159,7 +159,7 @@ public static function send($notifiable, $title, $message)
         'is_read'         => 0,
         'notifiable_id'   => $notifiable->id,
         'notifiable_type' => get_class($notifiable),
-        'recipient_name'  => $name,  // ← احفظي الاسم هان
+        'recipient_name'  => $name,
     ]);
 }
 

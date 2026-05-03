@@ -93,7 +93,7 @@
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('front.contact.send') }}">
+            <form method="POST" action="{{ route('contact.store') }}">
                 @csrf
                 <div class="form-row">
                     <div class="form-group">

@@ -15,6 +15,7 @@ class Notification extends Model
         'is_read',
         'notifiable_id',
         'notifiable_type',
+          'recipient_name',
     ];
 
     public function notifiable()

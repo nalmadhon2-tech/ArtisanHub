@@ -11,7 +11,7 @@
             <div class="card-body">
                 <div class="form-group">
                     <label>User</label>
-                    <input type="text" class="form-control" disabled value="{{ $notification->user->email ?? '-' }}">
+<input type="text" class="form-control" disabled value="{{ $notification->notifiable->full_name ?? $notification->notifiable->name ?? $notification->notifiable->artisan_name ?? $notification->notifiable->team_name ?? '-' }}">
                 </div>
                 <div class="form-group">
                     <label>Title</label>

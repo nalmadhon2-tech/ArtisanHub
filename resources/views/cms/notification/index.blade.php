@@ -12,7 +12,7 @@
                     <a href="{{ route('admin.notifications.create') }}" class="btn btn-info" style="color:white;">
                         <i class="fas fa-plus-circle"></i> Create New Notification
                     </a>
-                    <a href="{{ route('admin.notifications_trashed') }}" class="btn btn-success">
+                    <a href="{{ route('notifications_trashed') }}" class="btn btn-success">
                         <i class="fas fa-trash-restore"></i> Trashed
                     </a>
                 </div>
