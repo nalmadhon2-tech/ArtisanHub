@@ -6,7 +6,7 @@ use App\Models\ProductImage;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Storage;
+//use Illuminate\Support\Facades\Storage;
 
 class ProductImageController extends Controller
 {
@@ -48,7 +48,8 @@ class ProductImageController extends Controller
             ], 400);
         }
 
-        $path = $request->file('image')->store('product-images', 'public');
+$uploadedFile = cloudinary()->upload($request->file('image')->getRealPath());
+$path = $uploadedFile->getSecurePath();
 
         $image             = new ProductImage();
         $image->product_id = $request->product_id;
@@ -95,8 +96,8 @@ class ProductImageController extends Controller
         $image->is_primary = $request->is_primary ? 1 : 0;
 
         if ($request->hasFile('image')) {
-            Storage::disk('public')->delete($image->image_path);
-            $image->image_path = $request->file('image')->store('product-images', 'public');
+            $uploadedFile = cloudinary()->upload($request->file('image')->getRealPath());
+$image->image_path = $uploadedFile->getSecurePath();
         }
 
         $image->save();
@@ -135,20 +136,20 @@ class ProductImageController extends Controller
     }
 
     public function force($id)
-    {
-        $image = ProductImage::onlyTrashed()->findOrFail($id);
-        Storage::disk('public')->delete($image->image_path);
-        $image->forceDelete();
-        return back()->with('success', 'Deleted Successfully');
-    }
+{
+    $image = ProductImage::onlyTrashed()->findOrFail($id);
+    cloudinary()->destroy($image->image_path);
+    $image->forceDelete();
+    return back()->with('success', 'Deleted Successfully');
+}
 
-    public function forceAll()
-    {
-        $images = ProductImage::onlyTrashed()->get();
-        foreach ($images as $image) {
-            Storage::disk('public')->delete($image->image_path);
-        }
-        ProductImage::onlyTrashed()->forceDelete();
-        return back()->with('success', 'All Deleted Successfully');
+public function forceAll()
+{
+    $images = ProductImage::onlyTrashed()->get();
+    foreach ($images as $image) {
+        cloudinary()->destroy($image->image_path);
     }
+    ProductImage::onlyTrashed()->forceDelete();
+    return back()->with('success', 'All Deleted Successfully');
+}
 }
