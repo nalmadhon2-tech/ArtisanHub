@@ -130,7 +130,10 @@
         <div class="stat-card">
             <div class="stat-num yellow">{{ $artisan->reviews->count() }}</div>
             <div class="stat-label"><i class="fas fa-star"></i> Reviews</div>
+
         </div>
+
+
     </div>
 
     {{-- Tabs --}}
@@ -144,6 +147,10 @@
         <button class="tab-btn" onclick="switchTab('reviews', event)">
             <i class="fas fa-star"></i> Reviews
         </button>
+
+        <button class="tab-btn" onclick="switchTab('messages', event)">
+    <i class="fas fa-comments"></i> Messages
+</button>
     </div>
 
     {{-- ===== Tab: Products ===== --}}
@@ -323,7 +330,46 @@
             @endif
         </div>
     </div>
+{{-- ===== Tab: Messages ===== --}}
+<div id="tab-messages" class="tab-content">
+    <div class="dash-card">
+        <div class="dash-card-title">Messages</div>
 
+        @php
+            $conversations = \App\Models\Message::where('receiver_id', $artisan->id)
+                ->with('sender')
+                ->orderBy('created_at', 'desc')
+                ->get()
+                ->groupBy('sender_id');
+        @endphp
+
+        @if($conversations->isEmpty())
+            <div class="empty-msg">
+                <i class="fas fa-comments"></i>
+                No messages yet.
+            </div>
+        @else
+            @foreach($conversations as $senderId => $msgs)
+            @php $lastMsg = $msgs->first(); @endphp
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:1rem; border:1px solid #eee; border-radius:12px; margin-bottom:.75rem;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <div style="width:42px; height:42px; border-radius:50%; background:#E1F5EE; display:flex; align-items:center; justify-content:center; font-weight:700; color:#2D6A4F;">
+                        {{ strtoupper(substr($lastMsg->sender->name ?? 'C', 0, 2)) }}
+                    </div>
+                    <div>
+                        <div style="font-weight:600; font-size:14px;">{{ $lastMsg->sender->name ?? 'Customer' }}</div>
+                        <div style="font-size:12px; color:#aaa;">{{ Str::limit($lastMsg->body, 40) }}</div>
+                    </div>
+                </div>
+               <a href="/chat/{{ $senderId }}"
+                   style="background:#2D6A4F; color:#fff; padding:8px 18px; border-radius:50px; font-size:12px; font-weight:600; text-decoration:none;">
+                    💬 Reply
+                </a>
+            </div>
+            @endforeach
+        @endif
+    </div>
+</div>
 </div>
 @endsection
 

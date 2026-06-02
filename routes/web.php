@@ -7,6 +7,7 @@ use App\Http\Controllers\ArtisanDashboardController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ChatController;
 use App\Http\Controllers\CityController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CountryController;
@@ -33,6 +34,11 @@ use Illuminate\Support\Facades\Route;
 // ===========================
 // FRONTEND - Public Routes
 // ===========================
+// Chat Routes - مشترك للنوعين
+Route::get('/chat/fetch/{userId}', [ChatController::class, 'fetch'])->name('chat.fetch')->middleware('auth:customer,artisan');
+Route::get('/chat/{userId}', [ChatController::class, 'index'])->name('chat.index')->middleware('auth:customer,artisan');
+Route::post('/chat/send', [ChatController::class, 'send'])->name('chat.send')->middleware('auth:customer,artisan');
+
 Route::get('/', [FrontController::class, 'home'])->name('front.home');
 Route::get('/products', [FrontController::class, 'products'])->name('front.products');
 Route::get('/products/{id}', [FrontController::class, 'productShow'])->name('front.product.show');
@@ -45,6 +51,7 @@ Route::get('/contact', [FrontController::class, 'contact'])->name('front.contact
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 Route::post('/bookings', [BookingController::class, 'storeFront'])->name('front.booking.store');
 Route::get('/search', [FrontController::class, 'search'])->name('front.search');
+
 
 // ===========================
 // FRONTEND - Auth Routes (Guest Only)
@@ -104,6 +111,8 @@ Route::middleware('auth:customer,artisan,team')->group(function () {
     Route::get('/notifications', [NotificationFrontController::class, 'index'])
         ->name('notifications.index');
 });
+
+
 
 // ===========================
 // Artisan Dashboard Routes

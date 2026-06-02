@@ -137,6 +137,12 @@
                     {{ $artisan->city ?? '—' }}
                 </div>
                 <span class="artisan-badge">Artisan</span>
+@auth('customer')
+    <a href="{{ route('chat.index', $artisan->id) }}"
+       style="display:block; background:#2D6A4F; color:#fff; border-radius:50px; padding:10px 24px; font-size:14px; font-weight:600; text-decoration:none; margin-bottom:1rem; margin-top:0.75rem;">
+        💬 تواصل مع الحرفي
+    </a>
+@endauth
 
                 <div class="stats-grid">
                     <div class="stat-box">

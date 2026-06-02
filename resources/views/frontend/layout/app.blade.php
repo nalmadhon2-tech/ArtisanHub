@@ -123,9 +123,13 @@
                         </form>
                     </div>
                     @endforeach
-                    <div style="padding:.75rem 1rem;text-align:center;">
-                        <a href="{{ route('admin.notifications.index') }}" style="font-size:12px;color:#2D6A4F;text-decoration:none;font-weight:600;">View all notifications</a>
-                    </div>
+                   <div style="padding:.75rem 1rem;text-align:center;">
+    <a href="{{ route('notifications.index') }}"
+       onclick="event.stopPropagation();"
+       style="font-size:12px;color:#2D6A4F;text-decoration:none;font-weight:600;">
+       View all notifications
+    </a>
+</div>
                 @endif
             </div>
         </div>

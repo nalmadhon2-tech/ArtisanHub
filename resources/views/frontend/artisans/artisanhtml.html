@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArtisanHub — Handcrafted Treasures</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --green: #2D6A4F;
+      --green-light: #E1F5EE;
+      --green-dark: #1B4332;
+      --cream: #F8F6F2;
+      --dark: #1A1A2E;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 12px rgba(0,0,0,0.06);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--green);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--dark); }
+
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--green); }
+
+    .nav-search {
+      display: flex;
+      align-items: center;
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: 50px;
+      padding: 8px 18px;
+      gap: 8px;
+      width: 280px;
+      transition: border-color 0.2s;
+    }
+    .nav-search:focus-within { border-color: var(--green); }
+    .nav-search input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+      width: 100%;
+      color: var(--dark);
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 1.2rem; }
+    .nav-actions a { color: var(--muted); font-size: 18px; text-decoration: none; transition: color 0.2s; }
+    .nav-actions a:hover { color: var(--green); }
+
+    .btn-signin {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green);
+      border: 1.5px solid var(--green);
+      padding: 7px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-signin:hover { background: var(--green); color: #fff; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 50%, #40916C 100%);
+    }
+
+    .hero-bg-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.04) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.06) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.02) 0%, transparent 70%);
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      pointer-events: none;
+    }
+    .hero-orb-1 { width: 500px; height: 500px; background: rgba(255,255,255,0.05); top: -100px; right: -100px; }
+    .hero-orb-2 { width: 300px; height: 300px; background: rgba(64,145,108,0.3); bottom: -50px; left: 10%; }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-left { animation: fadeUp 0.8s ease both; }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.9);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      padding: 6px 18px;
+      border-radius: 50px;
+      margin-bottom: 1.8rem;
+      text-transform: uppercase;
+    }
+    .hero-tag-dot { width: 6px; height: 6px; border-radius: 50%; background: #6EE7B7; animation: pulse 2s infinite; }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.8rem;
+      font-weight: 900;
+      line-height: 1.1;
+      color: #fff;
+      margin-bottom: 1.2rem;
+      letter-spacing: -1px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: #6EE7B7;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.75;
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: #fff;
+      color: var(--green-dark);
+      padding: 13px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.2s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+
+    .btn-ghost-white {
+      background: transparent;
+      color: rgba(255,255,255,0.9);
+      border: 1.5px solid rgba(255,255,255,0.4);
+      padding: 13px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-ghost-white:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.7); }
+
+    /* Hero Cards */
+    .hero-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+    .hero-card:hover { transform: translateY(-4px); }
+    .hero-card:first-child { grid-column: span 2; }
+
+    .hero-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .hero-card:first-child img { height: 240px; }
+
+    .hero-card-body { padding: 1rem 1.2rem; }
+    .hero-card-name { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+    .hero-card-price { font-size: 14px; font-weight: 800; color: #6EE7B7; }
+
+    /* ── STATS ── */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+
+    .stat-item {
+      flex: 1;
+      text-align: center;
+      padding: 2rem 1rem;
+      border-right: 1px solid var(--border);
+      max-width: 220px;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--green);
+      line-height: 1;
+    }
+    .stat-label { font-size: 13px; color: var(--muted); margin-top: 6px; font-weight: 500; }
+
+    /* ── SECTION ── */
+    .section { padding: 5rem 2.5rem; max-width: 1300px; margin: 0 auto; }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: -0.5px;
+    }
+
+    .see-all {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s;
+    }
+    .see-all:hover { gap: 10px; }
+
+    /* ── CATEGORIES ── */
+    .cats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .cat-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      text-decoration: none;
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+    .cat-card:hover { border-color: var(--green); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(45,106,79,0.12); }
+
+    .cat-img {
+      width: 90px;
+      height: 90px;
+      border-radius: 14px;
+      object-fit: cover;
+      margin: 0 auto 12px;
+      display: block;
+    }
+
+    .cat-name { font-size: 13px; font-weight: 700; color: var(--dark); margin-bottom: 3px; }
+    .cat-count { font-size: 11px; color: var(--muted); }
+
+    /* ── PRODUCTS ── */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .prod-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.25s;
+      position: relative;
+    }
+    .prod-card:hover { border-color: var(--green); transform: translateY(-4px); box-shadow: 0 12px 36px rgba(45,106,79,0.12); }
+
+    .prod-img {
+      height: 200px;
+      overflow: hidden;
+      background: var(--cream);
+      position: relative;
+    }
+    .prod-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .prod-card:hover .prod-img img { transform: scale(1.05); }
+
+    .wishlist-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      background: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      opacity: 0;
+      transition: all 0.2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .prod-card:hover .wishlist-btn { opacity: 1; }
+    .wishlist-btn:hover { border-color: #e74c3c; }
+    .wishlist-btn i { font-size: 13px; color: #aaa; }
+    .wishlist-btn:hover i { color: #e74c3c; }
+
+    .prod-body { padding: 1rem 1.1rem 1.2rem; }
+    .prod-cat { font-size: 11px; color: var(--green); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; }
+    .prod-name { font-size: 14px; font-weight: 600; color: var(--dark); margin-bottom: 3px; line-height: 1.4; }
+    .prod-artisan { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .prod-footer { display: flex; align-items: center; justify-content: space-between; }
+    .prod-price { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: var(--green); }
+    .prod-stars { font-size: 11px; color: #F59E0B; }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 100%);
+      margin: 0 2.5rem 5rem;
+      border-radius: 28px;
+      padding: 5rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -20%;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: .75rem;
+      position: relative;
+    }
+    .cta-section p { font-size: 15px; color: rgba(255,255,255,0.72); margin-bottom: 2.5rem; position: relative; }
+
+    .cta-btns { display: flex; gap: 14px; justify-content: center; position: relative; }
+
+    .btn-white {
+      background: #fff;
+      color: var(--green-dark);
+      padding: 13px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+
+    .btn-outline-white {
+      background: transparent;
+      color: rgba(255,255,255,0.9);
+      border: 1.5px solid rgba(255,255,255,0.4);
+      padding: 13px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.12); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      padding: 4rem 2.5rem 2rem;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .footer-logo span { color: #6EE7B7; }
+    .footer-desc { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.7; max-width: 220px; }
+
+    .footer-col h4 { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.2rem; }
+    .footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,0.55); text-decoration: none; margin-bottom: 8px; transition: color 0.2s; }
+    .footer-col a:hover { color: #fff; }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero-content { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero h1 { font-size: 2.5rem; }
+      .cats-grid { grid-template-columns: repeat(3, 1fr); }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      nav .nav-links { display: none; }
+      .nav-search { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="#" class="nav-logo">Artisan<span>Hub</span></a>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Shop</a>
+    <a href="#">Teams</a>
+    <a href="#">Artisans</a>
+    <a href="#">About</a>
+  </div>
+  <div class="nav-search">
+    <i class="fas fa-search" style="color:#aaa;font-size:13px;"></i>
+    <input type="text" placeholder="Search handcrafted treasures..." />
+  </div>
+  <div class="nav-actions">
+    <a href="#"><i class="fas fa-heart"></i></a>
+    <a href="#"><i class="fas fa-shopping-bag"></i></a>
+    <a href="#" class="btn-signin">Sign in</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-tag">
+        <span class="hero-tag-dot"></span>
+        Handcrafted with Love
+      </div>
+      <h1>Where Tradition Meets <em>Contemporary</em> Craftsmanship</h1>
+      <p class="hero-desc">Explore unique handmade pieces from skilled artisans. Each item tells a story of heritage, passion, and exceptional craftsmanship.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-primary">Explore Products</a>
+        <a href="#" class="btn-ghost-white">Book a Team</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=600&q=80" alt="Pottery" />
+        <div class="hero-card-body">
+          <div class="hero-card-name">Handmade Ceramic Bowl</div>
+          <div class="hero-card-price">$48.00</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1606722590583-6951b5ea92ad?w=400&q=80" alt="Embroidery" />
+        <div class="hero-card-body">
+          <div class="hero-card-name">Embroidered Pouch</div>
+          <div class="hero-card-price">$32.00</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&q=80" alt="Jewelry" />
+        <div class="hero-card-body">
+          <div class="hero-card-name">Silver Ring</div>
+          <div class="hero-card-price">$75.00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <div class="stat-num">240+</div>
+    <div class="stat-label">Artisans</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">1.2k</div>
+    <div class="stat-label">Products</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">85+</div>
+    <div class="stat-label">Teams</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">4.9★</div>
+    <div class="stat-label">Avg Rating</div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="section">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Collections</div>
+      <div class="section-title">Browse by category</div>
+    </div>
+    <a href="#" class="see-all">See all <i class="fas fa-arrow-right"></i></a>
+  </div>
+  <div class="cats-grid">
+    <a href="#" class="cat-card">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=200&q=80" alt="Pottery" />
+      <div class="cat-name">Pottery</div>
+      <div class="cat-count">48 items</div>
+    </a>
+    <a href="#" class="cat-card">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1606722590583-6951b5ea92ad?w=200&q=80" alt="Embroidery" />
+      <div class="cat-name">Embroidery</div>
+      <div class="cat-count">62 items</div>
+    </a>
+    <a href="#" class="cat-card">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&q=80" alt="Woodwork" />
+      <div class="cat-name">Woodwork</div>
+      <div class="cat-count">35 items</div>
+    </a>
+    <a href="#" class="cat-card">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=200&q=80" alt="Jewelry" />
+      <div class="cat-name">Jewelry</div>
+      <div class="cat-count">91 items</div>
+    </a>
+    <a href="#" class="cat-card">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1513519245088-0e12902e35a5?w=200&q=80" alt="Glasswork" />
+      <div class="cat-name">Glasswork</div>
+      <div class="cat-count">27 items</div>
+    </a>
+  </div>
+</div>
+
+<!-- FEATURED PRODUCTS -->
+<div class="section" style="padding-top: 0;">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Handpicked</div>
+      <div class="section-title">Featured products</div>
+    </div>
+    <a href="#" class="see-all">See all <i class="fas fa-arrow-right"></i></a>
+  </div>
+  <div class="products-grid">
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=400&q=80" alt="Ceramic Bowl" />
+        <button class="wishlist-btn"><i class="fas fa-heart"></i></button>
+      </div>
+      <div class="prod-body">
+        <div class="prod-cat">Pottery</div>
+        <div class="prod-name">Handmade Ceramic Bowl</div>
+        <div class="prod-artisan">by Layla Hassan</div>
+        <div class="prod-footer">
+          <span class="prod-price">$48.00</span>
+          <span class="prod-stars">★★★★★</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="https://images.unsplash.com/photo-1606722590583-6951b5ea92ad?w=400&q=80" alt="Embroidery" />
+        <button class="wishlist-btn"><i class="fas fa-heart"></i></button>
+      </div>
+      <div class="prod-body">
+        <div class="prod-cat">Embroidery</div>
+        <div class="prod-name">Palestinian Embroidered Bag</div>
+        <div class="prod-artisan">by Mariam Khalil</div>
+        <div class="prod-footer">
+          <span class="prod-price">$65.00</span>
+          <span class="prod-stars">★★★★★</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&q=80" alt="Jewelry" />
+        <button class="wishlist-btn"><i class="fas fa-heart"></i></button>
+      </div>
+      <div class="prod-body">
+        <div class="prod-cat">Jewelry</div>
+        <div class="prod-name">Silver Filigree Ring</div>
+        <div class="prod-artisan">by Ahmad Nasser</div>
+        <div class="prod-footer">
+          <span class="prod-price">$75.00</span>
+          <span class="prod-stars">★★★★☆</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Woodwork" />
+        <button class="wishlist-btn"><i class="fas fa-heart"></i></button>
+      </div>
+      <div class="prod-body">
+        <div class="prod-cat">Woodwork</div>
+        <div class="prod-name">Carved Olive Wood Box</div>
+        <div class="prod-artisan">by Yusuf Barakat</div>
+        <div class="prod-footer">
+          <span class="prod-price">$92.00</span>
+          <span class="prod-stars">★★★★★</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CTA -->
+<div style="max-width:1300px; margin: 0 auto; padding: 0 2.5rem 5rem;">
+  <div class="cta-section">
+    <h2>Are you an artisan or team leader?</h2>
+    <p>Join ArtisanHub and reach thousands of customers who love authentic handmade crafts.</p>
+    <div class="cta-btns">
+      <a href="#" class="btn-white">Join as Artisan</a>
+      <a href="#" class="btn-outline-white">Register a Team</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Artisan<span>Hub</span></div>
+      <p class="footer-desc">Connecting artisans with admirers of authentic craftsmanship worldwide.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#">All Products</a>
+      <a href="#">Pottery</a>
+      <a href="#">Embroidery</a>
+      <a href="#">Jewelry</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Us</a>
+      <a href="#">Our Artisans</a>
+      <a href="#">Our Teams</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Help Center</a>
+      <a href="#">Shipping Info</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 ArtisanHub. All rights reserved.</span>
+    <span>Privacy · Terms · Cookies</span>
+  </div>
+</footer>
+
+</body>
+</html>
