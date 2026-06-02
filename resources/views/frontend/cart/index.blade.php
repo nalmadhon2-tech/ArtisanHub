@@ -89,7 +89,7 @@
                         <div class="item-product">
                             <div class="item-img">
                                 @if($item->product && $item->product->images->first())
-                                    <img src="{{ asset('storage/' . $item->product->images->first()->image_path) }}"
+                                    <img src="{{ $product->images->first()->image_path }}"
                                          alt="{{ $item->product->name }}">
                                 @else
                                     <i class="fas fa-image"></i>

@@ -173,7 +173,7 @@
                         <div class="prod-card" onclick="window.location='{{ route('front.product.show', $product->id) }}'">
                             <div class="prod-img">
                                 @if($product->images && $product->images->first())
-                                    <img src="{{ asset('storage/' . $product->images->first()->image_path) }}" alt="{{ $product->name }}">
+                                    <img src="{{ $product->images->first()->image_path}}" alt="{{ $product->name }}">
                                 @else
                                     <i class="fas fa-image" style="font-size:32px;color:#ddd;"></i>
                                 @endif

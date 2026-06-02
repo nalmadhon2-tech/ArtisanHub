@@ -24,7 +24,7 @@
                 <div style="border:1px solid #eee; border-radius:12px; overflow:hidden; transition:box-shadow .2s;">
                     <div style="height:140px; background:#F8F6F2; overflow:hidden;">
                         @if($product->images && $product->images->first())
-                            <img src="{{ asset('storage/' . $product->images->first()->image_path) }}"
+                            <img src="{{$product->images->first()->image_path }}"
                                  style="width:100%; height:100%; object-fit:cover;">
                         @else
                             <div style="height:100%; display:flex; align-items:center; justify-content:center;">

@@ -130,10 +130,8 @@
             @foreach($products as $product)
             <div class="prod-card" onclick="window.location='{{ route('front.product.show', $product->id) }}'">
                 <div class="prod-img">
-                    @if($product->images && $product->images->where('is_primary', 1)->first())
-                        <img src="{{ asset('storage/' . $product->images->where('is_primary', 1)->first()->image_path) }}" alt="{{ $product->name }}">
-                    @elseif($product->images && $product->images->first())
-                        <img src="{{ asset('storage/' . $product->images->first()->image_path) }}" alt="{{ $product->name }}">
+                 @if($product->images && $product->images->first())
+    <img src="{{ $product->images->first()->image_path }}" alt="{{ $product->name }}">
                     @else
                         <i class="fas fa-image prod-img-placeholder"></i>
                     @endif

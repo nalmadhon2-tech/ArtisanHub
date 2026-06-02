@@ -124,18 +124,18 @@
         <div class="product-images">
             <div class="main-img" id="mainImg">
                 @if($product->images->count() > 0)
-                    <img id="mainImgEl" src="{{ asset('storage/' . $product->images->first()->image_path) }}" alt="{{ $product->name }}">
+                    <img id="mainImgEl" src="{{$product->images->first()->image_path}}" alt="{{ $product->name }}">
                 @else
                     <i class="fas fa-image" style="font-size: 64px; color: #ddd;"></i>
                 @endif
             </div>
             @if($product->images->count() > 1)
             <div class="thumb-grid">
-                @foreach($product->images as $img)
-                <div class="thumb {{ $loop->first ? 'active' : '' }}" onclick="changeImg('{{ asset('storage/' . $img->image_path) }}', this)">
-                    <img src="{{ asset('storage/' . $img->image_path) }}">
-                </div>
-                @endforeach
+            @foreach($product->images as $img)
+<div class="thumb {{ $loop->first ? 'active' : '' }}" onclick="changeImg('{{ $img->image_path }}', this)">
+    <img src="{{ $img->image_path }}">
+</div>
+@endforeach
             </div>
             @endif
         </div>

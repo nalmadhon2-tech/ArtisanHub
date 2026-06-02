@@ -135,10 +135,14 @@ $image->image_path = $uploadedFile->getSecurePath();
         return back()->with('success', 'Restored Successfully');
     }
 
-    public function force($id)
+   public function force($id)
 {
     $image = ProductImage::onlyTrashed()->findOrFail($id);
-    cloudinary()->destroy($image->image_path);
+
+    // استخرج public_id من الـ URL
+    $publicId = pathinfo(parse_url($image->image_path, PHP_URL_PATH), PATHINFO_FILENAME);
+    cloudinary()->destroy($publicId);
+
     $image->forceDelete();
     return back()->with('success', 'Deleted Successfully');
 }
@@ -147,7 +151,8 @@ public function forceAll()
 {
     $images = ProductImage::onlyTrashed()->get();
     foreach ($images as $image) {
-        cloudinary()->destroy($image->image_path);
+        $publicId = pathinfo(parse_url($image->image_path, PHP_URL_PATH), PATHINFO_FILENAME);
+        cloudinary()->destroy($publicId);
     }
     ProductImage::onlyTrashed()->forceDelete();
     return back()->with('success', 'All Deleted Successfully');

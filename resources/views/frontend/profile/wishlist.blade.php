@@ -107,8 +107,7 @@
                             {{-- صورة المنتج --}}
                             <div class="wish-img">
                                 @if($item->product && $item->product->images && $item->product->images->first())
-                                    <img src="{{ asset('storage/' . $item->product->images->first()->image_path) }}" alt="{{ $item->product->name }}">
-                                @else
+                                   <img src="{{ $item->product->images->first()->image_path }}" alt="{{ $item->product->name }}">
                                     <i class="fas fa-image"></i>
                                 @endif
                             </div>
